@@ -1,0 +1,59 @@
+{
+  "rule_id": "soc-hunt-runkey-0001",
+  "name": "Hunt – Run key persistence (Sysmon 13)",
+  "description": "Sysmon Event 13: Run / RunOnce reyestr açarına yazı. Persistence (T1547.001). Bölmə 11.2 R3.",
+  "type": "query",
+  "query": "event.code:13 AND winlog.event_data.RuleName:*RunKey*",
+  "language": "lucene",
+  "index": [
+    "soc-*"
+  ],
+  "interval": "1m",
+  "from": "now-6m",
+  "to": "now",
+  "enabled": true,
+  "risk_score": 47,
+  "severity": "medium",
+  "max_signals": 100,
+  "author": [
+    "Eldaniz Omarov"
+  ],
+  "license": "MIT",
+  "tags": [
+    "SOC",
+    "Hunt",
+    "Elastic",
+    "attack.persistence",
+    "T1547.001"
+  ],
+  "false_positives": [
+    "Proqram quraşdırılması və yenilənməsi"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0003",
+        "name": "Persistence",
+        "reference": "https://attack.mitre.org/tactics/TA0003/"
+      },
+      "technique": [
+        {
+          "id": "T1547",
+          "name": "Boot or Logon Autostart Execution",
+          "reference": "https://attack.mitre.org/techniques/T1547/",
+          "subtechnique": [
+            {
+              "id": "T1547.001",
+              "name": "Registry Run Keys / Startup Folder",
+              "reference": "https://attack.mitre.org/techniques/T1547/001/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "https://github.com/EldanizOmarov/soc-detection-rules/blob/main/elastic/native/hunt_runkey_persistence.json"
+  ]
+}

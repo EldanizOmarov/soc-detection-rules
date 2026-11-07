@@ -1,0 +1,59 @@
+{
+  "rule_id": "soc-hunt-new-user-0001",
+  "name": "Hunt – Yeni lokal istifadəçi yaradıldı (4720)",
+  "description": "Windows Security Event 4720: yeni lokal hesab yaradılması. Persistence (T1136.001). Bölmə 11.2 R1.",
+  "type": "query",
+  "query": "event.code:4720 AND winlog.channel:Security",
+  "language": "lucene",
+  "index": [
+    "soc-*"
+  ],
+  "interval": "1m",
+  "from": "now-6m",
+  "to": "now",
+  "enabled": true,
+  "risk_score": 47,
+  "severity": "medium",
+  "max_signals": 100,
+  "author": [
+    "Eldaniz Omarov"
+  ],
+  "license": "MIT",
+  "tags": [
+    "SOC",
+    "Hunt",
+    "Elastic",
+    "attack.persistence",
+    "T1136.001"
+  ],
+  "false_positives": [
+    "Administratorun planlı hesab yaradılması"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0003",
+        "name": "Persistence",
+        "reference": "https://attack.mitre.org/tactics/TA0003/"
+      },
+      "technique": [
+        {
+          "id": "T1136",
+          "name": "Create Account",
+          "reference": "https://attack.mitre.org/techniques/T1136/",
+          "subtechnique": [
+            {
+              "id": "T1136.001",
+              "name": "Local Account",
+              "reference": "https://attack.mitre.org/techniques/T1136/001/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "https://github.com/EldanizOmarov/soc-detection-rules/blob/main/elastic/native/hunt_new_local_user.json"
+  ]
+}

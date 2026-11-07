@@ -1,0 +1,59 @@
+{
+  "rule_id": "soc-hunt-log-clear-0001",
+  "name": "Hunt – Event loglar silindi (1102/104)",
+  "description": "Security (1102) və ya System (104) jurnalının təmizlənməsi. Defense Evasion (T1070.001; ATT&CK v20: T1685.005). Bölmə 11.2 R2.",
+  "type": "query",
+  "query": "event.code:(1102 OR 104)",
+  "language": "lucene",
+  "index": [
+    "soc-*"
+  ],
+  "interval": "1m",
+  "from": "now-6m",
+  "to": "now",
+  "enabled": true,
+  "risk_score": 73,
+  "severity": "high",
+  "max_signals": 100,
+  "author": [
+    "Eldaniz Omarov"
+  ],
+  "license": "MIT",
+  "tags": [
+    "SOC",
+    "Hunt",
+    "Elastic",
+    "attack.defense_evasion",
+    "T1070.001"
+  ],
+  "false_positives": [
+    "Administratorun planlı jurnal təmizlənməsi"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0005",
+        "name": "Defense Evasion",
+        "reference": "https://attack.mitre.org/tactics/TA0005/"
+      },
+      "technique": [
+        {
+          "id": "T1070",
+          "name": "Indicator Removal",
+          "reference": "https://attack.mitre.org/techniques/T1070/",
+          "subtechnique": [
+            {
+              "id": "T1070.001",
+              "name": "Clear Windows Event Logs",
+              "reference": "https://attack.mitre.org/techniques/T1070/001/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "https://github.com/EldanizOmarov/soc-detection-rules/blob/main/elastic/native/hunt_event_log_cleared.json"
+  ]
+}
